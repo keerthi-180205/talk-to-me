@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="100%" height="100%">
+  <rect width="128" height="128" rx="28" fill="#FAFAF8" />
+  <g fill="none" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Top arm of K (Lavender) -->
+    <path d="M32 64 L64 32" stroke="#A78BFA" />
+    
+    <!-- Bottom arm of K connecting to N (Dark Navy) -->
+    <path d="M32 64 L64 96 L64 32 L96 96 L96 32" stroke="#111827" />
+    
+    <!-- Left vertical of K (Dark Navy) -->
+    <path d="M32 32 L32 96" stroke="#111827" />
+  </g>
+</svg>
