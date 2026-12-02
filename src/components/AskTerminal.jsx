@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import { resolveTerminalQuery } from '../data/portfolioData';
 
 const QUICK_COMMANDS = ['help', 'about', 'projects', 'stack', 'contact'];
@@ -6,9 +7,10 @@ const QUICK_COMMANDS = ['help', 'about', 'projects', 'stack', 'contact'];
 export function AskTerminal() {
   const [input, setInput] = useState('');
   const [lines, setLines] = useState([
-    { kind: 'out', text: "Hi! Type 'help', or tap a command below." },
+    { id: 0, kind: 'out', text: "Hi! Type 'help', or tap a command below." },
   ]);
   const logRef = useRef(null);
+  const nextId = useRef(1);
 
   useEffect(() => {
     if (logRef.current) {
@@ -27,15 +29,21 @@ export function AskTerminal() {
     }
 
     const reply = resolveTerminalQuery(trimmed);
+    const cmdId = nextId.current++;
+    const outId = nextId.current++;
     setLines((prev) =>
-      [...prev, { kind: 'cmd', text: `➜ ${trimmed}` }, { kind: 'out', text: reply }].slice(-16)
+      [...prev, { id: cmdId, kind: 'cmd', text: `➜ ${trimmed}` }, { id: outId, kind: 'out', text: reply }].slice(-16)
     );
     setInput('');
   };
 
   return (
-    <div
-      className="reveal w-full font-mono-code text-[13.5px] overflow-hidden"
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+      className="w-full font-mono-code text-[13.5px] overflow-hidden"
       style={{
         background: 'var(--panel)',
         border: '1px solid var(--line)',
@@ -59,7 +67,7 @@ export function AskTerminal() {
         <button
           type="button"
           onClick={() => runCommand('clear')}
-          className="text-[12px] bg-transparent border-0 cursor-pointer"
+          className="text-[12px] bg-transparent border-0 cursor-pointer hover:opacity-75 transition-opacity"
           style={{ color: 'var(--muted)' }}
         >
           clear
@@ -76,9 +84,12 @@ export function AskTerminal() {
             Terminal cleared. Type &apos;help&apos; or ask a question.
           </div>
         ) : (
-          lines.map((line, idx) => (
-            <div
-              key={idx}
+          lines.map((line) => (
+            <motion.div
+              key={line.id}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.22, ease: 'easeOut' }}
               style={{
                 color: line.kind === 'cmd' ? 'var(--accent)' : 'var(--ink)',
                 whiteSpace: 'pre-wrap',
@@ -86,7 +97,7 @@ export function AskTerminal() {
               }}
             >
               {line.text}
-            </div>
+            </motion.div>
           ))
         )}
       </div>
@@ -94,11 +105,13 @@ export function AskTerminal() {
       {/* Quick command pills */}
       <div className="flex flex-wrap gap-2 px-4 md:px-[18px] pb-3">
         {QUICK_COMMANDS.map((cmd) => (
-          <button
+          <motion.button
             key={cmd}
             type="button"
+            whileHover={{ y: -1 }}
+            whileTap={{ scale: 0.96 }}
             onClick={() => runCommand(cmd)}
-            className="font-mono-code text-[12.5px] cursor-pointer transition-opacity hover:opacity-80"
+            className="font-mono-code text-[12.5px] cursor-pointer"
             style={{
               minHeight: '34px',
               padding: '0 12px',
@@ -109,7 +122,7 @@ export function AskTerminal() {
             }}
           >
             {cmd}
-          </button>
+          </motion.button>
         ))}
       </div>
 
@@ -134,6 +147,6 @@ export function AskTerminal() {
           style={{ color: 'var(--ink)' }}
         />
       </label>
-    </div>
+    </motion.div>
   );
 }
