@@ -394,7 +394,7 @@ function App() {
                 style={{ color: 'var(--muted)' }}
               >
                 <span>~/profile.jpg</span>
-                <span>BANGALORE, INDIA</span>
+                <span>BENGALURU, INDIA</span>
               </figcaption>
             </motion.div>
           </figure>
@@ -743,6 +743,25 @@ function App() {
                       <div className="text-[15px] leading-[1.65]" style={{ color: 'var(--muted)' }}>
                         {entry.description}
                       </div>
+                    )}
+                    {entry.points && (
+                      <ul
+                        className="m-0 mt-1 p-0 list-none flex flex-col gap-2 text-[14px] leading-[1.65]"
+                        style={{ color: 'var(--muted)' }}
+                      >
+                        {entry.points.map((point) => (
+                          <li key={point} className="relative pl-5">
+                            <span
+                              aria-hidden="true"
+                              className="absolute left-0 top-0"
+                              style={{ color: 'var(--green)' }}
+                            >
+                              ›
+                            </span>
+                            {point}
+                          </li>
+                        ))}
+                      </ul>
                     )}
                   </motion.div>
                 ))}

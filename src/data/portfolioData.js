@@ -12,11 +12,11 @@ export const PROFILE = {
   headlineContinuation: 'works,',
   headlineSuffix: 'and prove it.',
   subtitle:
-    'Final-year CSE student and AI/ML intern at ProEmbSys. I build LLM agents, RAG systems and ML pipelines from scratch, and test every one on real data before I call it done.',
+    'Final-year CSE student and AI/ML intern at ProEmbysis. I build LLM agents, RAG systems and ML pipelines from scratch, and test every one on real data before I call it done.',
   availability: 'Open to AI/ML internships',
-  currentRoleShort: 'AI/ML Intern @ ProEmbSys',
+  currentRoleShort: 'AI/ML Intern @ ProEmbysis',
   collegeShort: 'Maharaja Institute of Technology, Mysore',
-  location: 'Bangalore, Karnataka, India',
+  location: 'Bengaluru, Karnataka, India',
   email: 'keerthi.narayan1980@gmail.com',
   phone: '+91-9606595604',
   resumeUrl: '/Keerthi_N_Resume_.pdf',
@@ -30,30 +30,76 @@ export const PROFILE = {
 
 export const PROJECTS = [
   {
-    id: 'lecturelens',
+    id: 'triagebot',
     num: '01',
-    tag: 'FEATURED · GENAI',
+    tag: 'FEATURED · LLM AGENT',
+    shortTag: 'LLM AGENT',
+    metric: '0.95 accuracy',
+    metricBig: '0.95',
+    metricLabel: 'accuracy on 114 labelled issues',
+    name: 'TriageBot: LLM Agent with Evaluation',
+    summary:
+      'Multi-step LangGraph agent that classifies a GitHub issue, retrieves related code with a pgvector search tool, decides the action and acts through the GitHub API, using structured LLM outputs.',
+    evidence:
+      'Evaluated on 114 hand-labelled real issues with dev and test splits (0.95 accuracy, 0.92 macro F1 on dev); traced low spam recall to 3 missed posts and fixed the prompt; logged tokens, cost and latency.',
+    stack: 'Python · LangGraph · Gemini · pgvector · FastAPI',
+    github: 'https://github.com/keerthi-180205/triagebot',
+    liveDemo: null,
+    problem:
+      'Triaging GitHub issues by hand is slow, and an LLM agent can only be trusted if its decisions are measured against real, labelled data.',
+    built:
+      'Built a LangGraph agent that classifies each issue, searches related code through a pgvector tool, decides the action and acts via the GitHub API with structured outputs. It runs as a service: signed FastAPI webhook, Redis job queue with retries, and PostgreSQL storage.',
+    result:
+      '0.95 accuracy and 0.92 macro F1 on the dev split of 114 hand-labelled issues; the low spam recall was traced to 3 missed posts and fixed, with tokens, cost and latency logged.',
+  },
+  {
+    id: 'lecturelens',
+    num: '02',
+    tag: 'GENAI · RAG',
     shortTag: 'GENAI',
     metric: '20/20 retrieval',
     metricBig: '20/20',
     metricLabel: 'top-1 lesson retrieval',
-    name: 'LectureLens: AI Tutor for YouTube Courses',
+    name: 'LectureLens: RAG System on Open-Weight Models',
     summary:
-      'Local-first RAG tutor (Gemma 3 4B and bge-m3 via Ollama on a 4 GB GPU) that answers questions on a YouTube course and links each answer to exact video moments.',
+      'RAG tutor over 488 lecture chunks that answers with timestamps, running a 4B LLM and embeddings on a 4 GB GPU (about 390 MB per query), served through 8 FastAPI endpoints.',
     evidence:
-      'Hybrid retrieval (vector + BM25, RRF) across 488 chunks (~5.5 hrs) ranked the right lesson first on 20/20 covered questions vs 17/20 vector-only and 12/20 keyword-only; 65 automated tests.',
-    stack: 'Python · FastAPI · Ollama · ChromaDB · SQLite',
+      'Hybrid BM25 + vector search (RRF) found the right lesson on 20/20 questions vs 17/20 vector-only and 12/20 keyword-only; answers reviewed for hallucinations; 65 tests.',
+    stack: 'Python · Ollama · ChromaDB · FastAPI',
     github: 'https://github.com/keerthi-180205/lecturelens',
     liveDemo: null,
     problem: 'Long YouTube courses are hard to search, verify, and revise.',
     built:
-      'Indexed 488 overlapping caption chunks (~5.5 hours) in ChromaDB and fused vector + BM25 search with reciprocal rank fusion. Added Gemma 3 4B via Ollama for timestamp-linked answers, structured JSON quizzes with a second pass filtering wrong answer keys, and an 8-endpoint FastAPI backend with 65 automated tests.',
+      'Indexed 488 lecture chunks in ChromaDB and fused vector + BM25 search with reciprocal rank fusion. Added a 4B open-weight LLM via Ollama for timestamp-linked answers, reviewed answers for hallucinations, and served it through 8 FastAPI endpoints with 65 automated tests.',
     result:
-      'Ranked the correct lesson first on 20/20 covered test questions, compared to 17/20 for vector-only and 12/20 for keyword-only.',
+      'Ranked the correct lesson first on 20/20 questions on a fixed test set, compared to 17/20 for vector-only and 12/20 for keyword-only.',
+  },
+  {
+    id: 'mlops',
+    num: '03',
+    tag: 'MLOPS',
+    shortTag: 'MLOPS',
+    metric: '0.85 ROC-AUC',
+    metricBig: '0.85',
+    metricLabel: 'ROC-AUC on 381K records',
+    name: 'Drift-Aware MLOps Pipeline',
+    summary:
+      'End-to-end ML pipeline on 381,000 records with Evidently drift checks on 10 features and retraining gated on F1.',
+    evidence:
+      'Reached 0.85 ROC-AUC and 80% recall, and caught an evaluation flaw that had inflated F1 from 0.42 to 0.93.',
+    stack: 'Python · scikit-learn · Evidently · Docker · AWS ECR · GitHub Actions',
+    github: 'https://github.com/keerthi-180205/vehicle-insurance-data-pipeline',
+    liveDemo: null,
+    problem:
+      'Production models silently degrade under data drift, and leaked or resampled validation splits hide true classifier performance.',
+    built:
+      'Added Evidently drift checks on 10 features with retraining gated on F1, and packaged the model with Docker, pushing it to AWS ECR through GitHub Actions CI/CD.',
+    result:
+      '0.85 ROC-AUC and 80% recall after fixing the evaluation flaw that inflated F1 (0.93 inflated vs 0.42 actual).',
   },
   {
     id: 'gurgaon',
-    num: '02',
+    num: '04',
     tag: 'ML · LIVE',
     shortTag: 'ML · LIVE',
     metric: '0.92 R²',
@@ -61,73 +107,30 @@ export const PROJECTS = [
     metricLabel: 'across 3,554 listings',
     name: 'Gurgaon Real Estate Hub',
     summary:
-      'XGBoost price prediction on 3,554 Gurgaon listings, paired with a FastAPI app featuring six analytics views and a top-5 apartment recommender.',
+      'XGBoost price model on 3,554 Gurgaon listings, deployed live with an apartment recommender.',
     evidence:
-      'Geo-coordinates cut 10-fold CV error from ₹47.8L to ₹45.8L across all folds; calibrated quantile ranges raised unseen listing coverage from 61% to 82%.',
-    stack: 'Python · XGBoost · scikit-learn · FastAPI · Docker',
+      'Raised prediction interval coverage from 61% to 82% on unseen data.',
+    stack: 'Python · XGBoost · FastAPI · Vercel',
     github: 'https://github.com/keerthi-180205/real-estate-integellence-system',
     liveDemo: 'https://gurgaon-estate-hub.vercel.app/',
     problem:
       'Buyers struggle to judge whether a Gurgaon listing is fairly priced and how wide the uncertainty band really is.',
     built:
-      'Trained an XGBoost model on log price using location coordinates as features, replaced fixed intervals with calibrated quantile price ranges, and shipped a Dockerized FastAPI app with six analytics views and a top-5 apartment recommender.',
+      'Trained an XGBoost price model on 3,554 listings, replaced fixed price ranges with calibrated prediction intervals, and deployed it live with an apartment recommender.',
     result:
-      'R² 0.92 with a ₹45 lakh mean error on unseen listings (average price ₹2.44 crore), and 82% interval coverage (up from 61%).',
-  },
-  {
-    id: 'triagebot',
-    num: '03',
-    tag: 'BACKEND · IN PROGRESS',
-    shortTag: 'BACKEND',
-    metric: 'E2E',
-    metricBig: 'E2E',
-    metricLabel: 'webhook → redis → worker',
-    name: 'TriageBot: GitHub Issue Automation Backend',
-    summary:
-      'Asynchronous backend where a FastAPI webhook verifies and queues GitHub issue events in Redis (arq) for processing by a separate worker.',
-    evidence:
-      'HMAC-SHA256 verification with constant-time comparison and unique delivery IDs with PostgreSQL ON CONFLICT keep event handling idempotent and recoverable.',
-    stack: 'Python · FastAPI · PostgreSQL · SQLAlchemy · Redis (arq) · Docker Compose · pytest',
-    github: 'https://github.com/keerthi-180205/triagebot',
-    liveDemo: null,
-    problem:
-      'GitHub can deliver duplicate webhooks and expects fast acknowledgement, so synchronous or non-idempotent processing breaks issue automation.',
-    built:
-      'Built an async FastAPI webhook with constant-time HMAC-SHA256 verification that enqueues events in Redis (arq) for a separate worker, backed by PostgreSQL ON CONFLICT delivery IDs for idempotency and redelivery recovery.',
-    result:
-      'End-to-end webhook → queue → idempotent worker pipeline complete with pytest coverage; LLM triage agent in progress.',
-  },
-  {
-    id: 'mlops',
-    num: '04',
-    tag: 'MLOPS',
-    shortTag: 'MLOPS',
-    metric: '0.85 ROC-AUC',
-    metricBig: '0.85',
-    metricLabel: 'ROC-AUC on 95K rows',
-    name: 'Drift-Aware MLOps Pipeline',
-    summary:
-      'End-to-end ML pipeline on 381K insurance records with Evidently drift detection that triggers retraining and promotes models only when F1 improves.',
-    evidence:
-      'Caught an evaluation flaw that inflated F1 from 0.42 to 0.93, tuned threshold to 0.45 F1, and hit 0.85 ROC-AUC with 80% recall on a 95K-row test set.',
-    stack: 'Python · scikit-learn · Evidently · FastAPI · MongoDB · AWS (S3, ECR) · Docker · GitHub Actions',
-    github: 'https://github.com/keerthi-180205/vehicle-insurance-data-pipeline',
-    liveDemo: null,
-    problem:
-      'Production models silently degrade under data drift, and leaked or resampled validation splits hide true classifier performance.',
-    built:
-      'Built a MongoDB-to-S3 training and inference pipeline monitored by Evidently drift checks, automated Docker builds to Amazon ECR via GitHub Actions, and served predictions through FastAPI.',
-    result:
-      '0.85 ROC-AUC and 80% recall on 95K test rows after fixing resampled test leakage (0.93 inflated → 0.42 actual → 0.45 tuned F1).',
+      'R² 0.92 on 3,554 listings, with prediction interval coverage on unseen data raised from 61% to 82%.',
   },
 ];
 
 export const STACK = [
   'Python',
+  'LangGraph',
+  'Gemini',
   'FastAPI',
   'PyTorch',
   'XGBoost',
   'scikit-learn',
+  'pgvector',
   'ChromaDB',
   'Ollama',
   'BM25 + RRF',
@@ -135,7 +138,7 @@ export const STACK = [
   'Redis',
   'Docker',
   'Evidently',
-  'AWS (S3, ECR, EC2)',
+  'AWS (ECR)',
   'OpenCV',
 ];
 
@@ -143,12 +146,12 @@ export const APPROACH = [
   {
     numeral: 'i.',
     title: 'Build end to end',
-    body: 'From data pipelines and embeddings to FastAPI backends, Docker, tests, and CI/CD.',
+    body: 'From data pipelines and embeddings to agents, FastAPI backends, Docker, tests, and CI/CD.',
   },
   {
     numeral: 'ii.',
     title: 'Prove it with evals',
-    body: 'I write the evaluation script before trusting a change. Hybrid search won 20/20 on LectureLens vs 17/20 vector-only.',
+    body: 'I write the evaluation before trusting a change: 114 hand-labelled issues for TriageBot, and 20/20 vs 17/20 for hybrid vs vector-only search in LectureLens.',
   },
   {
     numeral: 'iii.',
@@ -159,147 +162,146 @@ export const APPROACH = [
 
 export const JOURNEY = [
   {
-    period: 'AUG 2026 – PRESENT · BANGALORE',
-    title: 'AI/ML Intern · ProEmbSys Pvt Ltd',
-    description:
-      'Built a PCB board variant classification system using OpenCV and CNNs across 4 variants (800-image dataset) at 90%+ accuracy; explored sensor anomaly detection for resource-constrained edge devices.',
+    period: 'AUG 2026 – PRESENT · BENGALURU',
+    title: 'AI/ML Intern · ProEmbysis Pvt Ltd',
+    points: [
+      'PCB classifier: prepared a dataset of 800 real board images with OpenCV preprocessing and trained a CNN that identifies four board variants with over 90% accuracy.',
+      'Venue 3D design platform: built a browser-based 3D tool where event managers lay out a hall from its measurements, place 29 decor types, walk through it in first person and get a GST price quote.',
+      'Built a pipeline that turns a phone video narrated in Kannada, Hindi or English into a design: on-device speech-to-text and a local LLM fill in the event requirements, and a rule-based planner builds the layout.',
+      'Tested the speech step on 28 test sentences (19 fully correct) and the planner on 1,120 generated layouts with no seat outside the hall or overlapping; converted room videos into 3D Gaussian-splat scenes.',
+    ],
     active: true,
   },
   {
-    period: 'EVENT · RUNNER-UP',
-    title: '3D Drone Simulation · Runner-Up',
-    description:
-      'Placed runner-up in a 3D drone simulation event focused on autonomous navigation.',
-    active: false,
-  },
-  {
     period: '2025 – PRESENT · YOUTUBE',
-    title: 'Coding Kannadiga',
-    description:
-      'Teaching programming, data science, and machine learning in Kannada and English while documenting practical project builds.',
+    title: 'Coding Kannadiga · Content Creator & Technical Educator',
+    points: [
+      'Teach programming, data science, and machine learning in Kannada and English through project walkthroughs.',
+      'Runner-Up, 3D Drone Simulation (Autonomous Navigation); completed a Data Science course (CodeWithHarry).',
+    ],
     active: false,
   },
   {
     period: '2023 – 2027 · MYSORE',
     title: 'B.E. Computer Science & Engineering, MIT Mysore',
-    description:
-      'Maharaja Institute of Technology, Mysore · Data Science Course (CodeWithHarry).',
+    description: 'Maharaja Institute of Technology, Mysore · CGPA 8.77.',
     active: false,
   },
 ];
 
 export const TOOLKIT = [
   {
-    title: 'LLMS & RETRIEVAL',
+    title: 'LANGUAGES',
+    items: ['Python', 'SQL', 'Java'],
+  },
+  {
+    title: 'LLMS & AGENTS',
     items: [
-      'Prompt Engineering',
-      'Structured Outputs (JSON)',
+      'LangGraph',
+      'Multi-step Agents',
+      'Tool Calling',
       'RAG',
-      'Hybrid Search (Vector + BM25, RRF)',
-      'Embeddings (bge-m3)',
-      'ChromaDB',
-      'Ollama',
-      'LLM Evaluation',
+      'Hybrid Search (BM25 + Vectors)',
+      'Prompt Engineering',
+      'Structured Outputs',
+      'Embeddings',
+      'Gemini API',
+      'Open-weight Models via Ollama',
     ],
   },
   {
-    title: 'ML, RANKING & RECOMMENDATION',
+    title: 'MACHINE LEARNING',
     items: [
-      'Scikit-learn',
+      'scikit-learn',
       'XGBoost',
       'PyTorch',
       'CNNs',
-      'Recommender Systems',
-      'Model Evaluation',
-      'Evidently',
+      'pandas',
+      'NumPy',
+      'Feature Engineering',
+      'Cross-validation',
+      'Model Evaluation (Precision/Recall/F1, ROC-AUC, R²)',
+      'Statistics',
     ],
   },
   {
-    title: 'BACKEND & WEB',
+    title: 'DEPLOYMENT & TOOLS',
     items: [
-      'Python',
       'FastAPI',
-      'REST APIs',
-      'PostgreSQL',
-      'SQLAlchemy',
-      'SQLite',
-      'MongoDB',
-      'Redis',
-      'SQL',
-    ],
-  },
-  {
-    title: 'DEVOPS & TOOLS',
-    items: [
       'Docker',
-      'Docker Compose',
+      'AWS (ECR)',
       'GitHub Actions (CI/CD)',
       'Git',
       'pytest',
-      'AWS (S3, ECR, EC2)',
-      'Vercel',
+      'PostgreSQL',
+      'Redis',
+      'ChromaDB',
+      'pgvector',
+      'Linux',
     ],
   },
 ];
 
 export const TERMINAL_COMMANDS = {
-  help: 'Commands: about · projects · lecturelens · gurgaon · triagebot · mlops · stack · experience · achievements · contact · clear',
+  help: 'Commands: about · projects · triagebot · lecturelens · mlops · gurgaon · stack · experience · achievements · contact · clear',
   about:
-    'Keerthi N — CSE undergraduate (2027) & AI/ML Intern at ProEmbSys, Bangalore. Building LLM apps, retrieval/ranking systems, and Python backends proved with evals.',
+    'Keerthi N — CSE undergraduate (2027) & AI/ML Intern at ProEmbysis, Bengaluru. Building LLM agents, RAG systems and ML pipelines, tested on real data with evals.',
   projects:
-    '01 LectureLens: local RAG tutor, 20/20 retrieval (GitHub)\n02 Gurgaon Real Estate Hub: 0.92 R², top-5 recommender (Live Demo + GitHub)\n03 TriageBot: async GitHub webhook -> Redis worker (GitHub)\n04 Drift-Aware MLOps Pipeline: 0.85 ROC-AUC on 95K rows (GitHub)',
-  lecturelens:
-    'Local-first RAG tutor (Gemma 3 4B + bge-m3 via Ollama) · 488 chunks in ChromaDB · hybrid BM25 + vector RRF scored 20/20 vs 17/20 vector-only · 8 FastAPI endpoints · 65 tests.',
-  gurgaon:
-    'XGBoost on 3,554 Gurgaon listings · R² 0.92, ₹45L MAE, 82% calibrated quantile range coverage · FastAPI app with 6 analytics views & top-5 recommender · live on Vercel.',
+    '01 TriageBot: LangGraph agent, 0.95 accuracy on 114 labelled issues (GitHub)\n02 LectureLens: RAG on open-weight models, 20/20 retrieval (GitHub)\n03 Drift-Aware MLOps Pipeline: 0.85 ROC-AUC on 381K records (GitHub)\n04 Gurgaon Real Estate Hub: 0.92 R² (Live Demo + GitHub)',
   triagebot:
-    'Async GitHub issue automation · FastAPI HMAC-SHA256 webhook -> Redis (arq) queue -> idempotent PostgreSQL ON CONFLICT worker.',
+    'LangGraph agent: classifies a GitHub issue, retrieves related code via pgvector, decides and acts through the GitHub API · 114 hand-labelled issues, 0.95 accuracy / 0.92 macro F1 on dev · FastAPI webhook + Redis queue + PostgreSQL.',
+  lecturelens:
+    'RAG tutor over 488 lecture chunks · 4B LLM + embeddings on a 4 GB GPU (~390 MB/query) · hybrid BM25 + vector RRF found the right lesson on 20/20 vs 17/20 vector-only · 8 FastAPI endpoints · 65 tests.',
   mlops:
-    '381K insurance records · MongoDB -> AWS S3 -> Evidently drift detection -> FastAPI + Docker + Amazon ECR via GitHub Actions · 0.85 ROC-AUC, 80% recall on 95K test rows.',
+    '381,000 records · Evidently drift checks on 10 features · retraining gated on F1 · Docker -> AWS ECR via GitHub Actions · 0.85 ROC-AUC, 80% recall · caught an F1 flaw (0.93 inflated vs 0.42 real).',
+  gurgaon:
+    'XGBoost price model on 3,554 Gurgaon listings · R² 0.92 · interval coverage 61% -> 82% on unseen data · live on Vercel with an apartment recommender.',
   stack:
-    'Python · FastAPI · Ollama · ChromaDB · PyTorch · XGBoost · scikit-learn · PostgreSQL · Redis · Docker · GitHub Actions · AWS',
+    'Python · SQL · Java · LangGraph · Gemini · RAG · Ollama · scikit-learn · XGBoost · PyTorch · FastAPI · Docker · AWS (ECR) · GitHub Actions · PostgreSQL · Redis · ChromaDB · pgvector · Linux',
   experience:
-    'AI/ML Intern @ ProEmbSys Pvt Ltd, Bangalore (Aug 2026–Present): CNN + OpenCV classifying 4 PCB variants across 800 images at 90%+ accuracy + edge sensor anomaly detection.',
+    'AI/ML Intern @ ProEmbysis Pvt Ltd, Bengaluru (Aug 2026–Present): PCB variant CNN (800 images, 90%+ accuracy) · Venue 3D design platform with 29 decor types, first-person walkthrough and GST quote · Kannada/Hindi/English phone-video-to-design pipeline.',
   achievements:
-    '3D Drone Simulation: Runner-Up (autonomous navigation) · Data Science Course (CodeWithHarry).',
+    'Runner-Up, 3D Drone Simulation (Autonomous Navigation) · Data Science course (CodeWithHarry).',
   education:
-    'B.E. Computer Science & Engineering · Maharaja Institute of Technology, Mysore (2023–2027).',
+    'B.E. Computer Science & Engineering · Maharaja Institute of Technology, Mysore (2023–2027) · CGPA 8.77.',
   contact:
     'keerthi.narayan1980@gmail.com · +91-9606595604 · github.com/keerthi-180205 · linkedin.com/in/keerthi-n-tech',
 };
 
 const QA_CHUNKS = [
   {
-    keywords: ['intern', 'internship', 'proembsys', 'work', 'experience', 'pcb', 'vision', 'edge'],
+    keywords: ['intern', 'internship', 'proembysis', 'work', 'experience', 'pcb', 'vision', 'cnn'],
     answer:
-      'AI/ML Intern at ProEmbSys Pvt Ltd (Bangalore, Aug 2026–Present): built a PCB variant classifier (OpenCV + CNNs, 4 variants, 800 images, 90%+ accuracy) and explored edge sensor anomaly detection.',
+      'AI/ML Intern at ProEmbysis Pvt Ltd (Bengaluru, Aug 2026–Present): built a PCB variant classifier (OpenCV + CNN, 800 images, 4 variants, 90%+ accuracy), a Venue 3D design platform, and a multilingual phone-video-to-design pipeline.',
   },
   {
-    keywords: ['lecturelens', 'rag', 'tutor', 'youtube', 'chromadb', 'bm25', 'rrf', 'ollama', 'eval', 'retrieval', 'quiz'],
+    keywords: ['venue', '3d', 'event', 'hall', 'decor', 'gst', 'kannada', 'hindi', 'speech', 'gaussian', 'splat', 'planner', 'walkthrough'],
     answer:
-      'LectureLens indexes 488 overlapping chunks (~5.5 hrs) in ChromaDB, fuses vector + BM25 search via RRF, and uses Gemma 3 4B (Ollama) for timestamp-linked answers and JSON quizzes. Scored 20/20 on covered test questions with 65 automated tests.',
+      'Venue 3D design platform: a browser-based tool where event managers lay out a hall from its measurements, place 29 decor types, walk through it in first person and get a GST price quote. A pipeline turns a phone video narrated in Kannada, Hindi or English into a design (on-device speech-to-text + local LLM + rule-based planner). Speech step: 19/28 sentences fully correct; planner: 1,120 generated layouts with no seat outside the hall or overlapping.',
+  },
+  {
+    keywords: ['triagebot', 'agent', 'langgraph', 'gemini', 'pgvector', 'webhook', 'redis', 'github', 'issue', 'triage', 'spam'],
+    answer: TERMINAL_COMMANDS.triagebot,
+  },
+  {
+    keywords: ['lecturelens', 'rag', 'tutor', 'youtube', 'chromadb', 'bm25', 'rrf', 'ollama', 'eval', 'retrieval', 'hallucination'],
+    answer: TERMINAL_COMMANDS.lecturelens,
   },
   {
     keywords: ['gurgaon', 'real estate', 'property', 'xgboost', 'price', 'r2', 'recommender', 'demo', 'live'],
     answer:
-      'Gurgaon Real Estate Hub (live at gurgaon-estate-hub.vercel.app) uses XGBoost on 3,554 listings (R² 0.92, ₹45L MAE, 82% quantile coverage) with 6 analytics views and a top-5 apartment recommender.',
+      'Gurgaon Real Estate Hub (live at gurgaon-estate-hub.vercel.app) is an XGBoost price model on 3,554 listings (R² 0.92) with an apartment recommender; interval coverage on unseen data rose from 61% to 82%.',
   },
   {
-    keywords: ['triagebot', 'webhook', 'redis', 'arq', 'github', 'queue', 'worker', 'postgres', 'hmac'],
-    answer:
-      'TriageBot verifies GitHub HMAC-SHA256 webhooks in FastAPI, queues jobs in Redis (arq), and uses unique delivery IDs with PostgreSQL ON CONFLICT for idempotent worker processing.',
+    keywords: ['mlops', 'drift', 'evidently', 'insurance', 'f1', 'roc', 'ecr', 'retrain'],
+    answer: TERMINAL_COMMANDS.mlops,
   },
   {
-    keywords: ['mlops', 'drift', 'evidently', 'insurance', 'f1', 'roc', 's3', 'ecr', 'retrain'],
-    answer:
-      'Drift-Aware MLOps Pipeline trains on 381K records, triggers retraining via Evidently drift detection, and serves via FastAPI + Docker + AWS ECR/S3. Reached 0.85 ROC-AUC and 80% recall on 95K test rows.',
-  },
-  {
-    keywords: ['achievement', 'award', 'drone', 'certification', 'course'],
+    keywords: ['achievement', 'award', 'drone', 'certification', 'course', 'runner'],
     answer: TERMINAL_COMMANDS.achievements,
   },
   {
-    keywords: ['education', 'college', 'degree', 'mit', 'mysore', 'graduate', '2027'],
+    keywords: ['education', 'college', 'degree', 'mit', 'mysore', 'graduate', '2027', 'cgpa'],
     answer: TERMINAL_COMMANDS.education,
   },
   {
