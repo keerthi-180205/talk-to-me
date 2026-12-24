@@ -5,10 +5,16 @@ A single-page AI/ML engineering portfolio with a Linux-terminal look (Tokyo Nigh
 ## Overview
 
 - **Terminal design:** shell-prompt navigation and section headings, a round profile photo, frosted-glass panels over a soft colored backdrop, and hover effects (cursor glow, button glow, project-row highlights) that switch off for reduced-motion users.
-- **Measured Work Index (`01`):** Presents projects (`LectureLens`, `Gurgaon Real Estate Hub`, `TriageBot`, `Drift-Aware MLOps Pipeline`) with primary metrics, evidence notes, `Code` links, conditional `Demo` links where live deployments exist, and detail popups on title click.
-- **Interactive Terminal (`03`):** `ask-keerthi` CLI supporting direct commands (`help`, `about`, `projects`, `stack`, `contact`, `clear`) and keyword-matched Q&A over resume and project documentation.
+- **Measured Work Index (`01`):** Four projects as stacked text rows, each with a headline metric, evidence note, tech list, `Code` link, a `Demo` link where there is a live deployment, and a detail popup on title click:
+  - `TriageBot`: LangGraph issue-triage agent, 0.95 accuracy on 114 hand-labelled issues
+  - `LectureLens`: RAG tutor on open-weight models, 20/20 retrieval
+  - `Drift-Aware MLOps Pipeline`: 0.85 ROC-AUC on 381K records
+  - `Gurgaon Real Estate Hub`: XGBoost price model, R² 0.92, live on Vercel
+- **Journey (`04`):** Timeline of the AI/ML internship at ProEmbSys Technologies (PCB classifier, Venue 3D design platform, Kannada/Hindi/English phone-video-to-design pipeline), Coding Kannadiga, and education.
+- **Toolkit:** Skills as plain text lines in four groups (Languages, LLMs & Agents, Machine Learning, Deployment & Tools), matching the resume.
+- **Interactive Terminal (`03`):** `ask-keerthi` CLI supporting direct commands (`help`, `about`, `projects`, `stack`, `experience`, `contact`, `clear`) and keyword-matched Q&A over resume and project documentation.
 - **Live Coding Metrics:** Fetches real-time LeetCode problem counts via `api/leetcode.js` in production (and Vite dev middleware locally), with graceful fallback values.
-- **Direct Resume Download:** Serves the latest PDF directly from `public/Keerthi_N_Resume_.pdf`.
+- **Direct Resume Download:** Serves the latest PDF directly from `public/Keerthi_N_Resume_.pdf`. Replace that file to update the resume.
 
 ## Tech Stack
 
@@ -27,6 +33,7 @@ A single-page AI/ML engineering portfolio with a Linux-terminal look (Tokyo Nigh
 ├── api/
 │   └── leetcode.js              # Vercel serverless endpoint for live LeetCode stats
 ├── public/
+│   ├── favicon.svg              # Terminal-prompt site icon
 │   ├── Keerthi_N_Resume_.pdf    # Downloadable resume PDF
 │   └── real_profile.jpg         # Hero portrait
 ├── src/
