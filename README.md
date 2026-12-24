@@ -1,11 +1,11 @@
 # Keerthi N — ML Engineer Portfolio
 
-A cream-editorial personal portfolio built with React, Vite, Tailwind CSS v4, and Framer Motion. Designed as a broadsheet publication rather than a card grid, it highlights end-to-end machine learning, retrieval, and backend engineering work backed by reproducible evaluations.
+A single-page AI/ML engineering portfolio with a Linux-terminal look (Tokyo Night colors, JetBrains Mono) and macOS-style frosted-glass panels. Built with React, Vite, Tailwind CSS v4 and Framer Motion. It highlights machine learning, retrieval and backend engineering projects with reproducible evaluations.
 
 ## Overview
 
-- **Editorial Broadsheet Layout:** Hairline-divided sections with high-contrast typography (`Fraunces`, `Inter`, and `JetBrains Mono`) and light/dark theme persistence.
-- **Measured Work Index (`01`):** Presents projects (`LectureLens`, `Gurgaon Real Estate Hub`, `TriageBot`, `Drift-Aware MLOps Pipeline`) with primary metrics, evidence notes, `Code` links, conditional `Demo` links where live deployments exist, and accessible detail modals on title click.
+- **Terminal design:** shell-prompt navigation and section headings, a round profile photo, frosted-glass panels over a soft colored backdrop, and hover effects (cursor glow, button glow, project-row highlights) that switch off for reduced-motion users.
+- **Measured Work Index (`01`):** Presents projects (`LectureLens`, `Gurgaon Real Estate Hub`, `TriageBot`, `Drift-Aware MLOps Pipeline`) with primary metrics, evidence notes, `Code` links, conditional `Demo` links where live deployments exist, and detail popups on title click.
 - **Interactive Terminal (`03`):** `ask-keerthi` CLI supporting direct commands (`help`, `about`, `projects`, `stack`, `contact`, `clear`) and keyword-matched Q&A over resume and project documentation.
 - **Live Coding Metrics:** Fetches real-time LeetCode problem counts via `api/leetcode.js` in production (and Vite dev middleware locally), with graceful fallback values.
 - **Direct Resume Download:** Serves the latest PDF directly from `public/Keerthi_N_Resume_.pdf`.
@@ -14,9 +14,9 @@ A cream-editorial personal portfolio built with React, Vite, Tailwind CSS v4, an
 
 - **Framework:** React 19
 - **Build Tool:** Vite 8
-- **Styling:** Tailwind CSS v4 (`@tailwindcss/postcss`) with CSS custom properties for light and dark themes
-- **Animations:** Framer Motion (scroll-linked parallax, floating hero badges, self-drawing SVG underline, and scroll-triggered reveals)
-- **Typography:** Fraunces, Inter (`@fontsource/inter`), and JetBrains Mono
+- **Styling:** Tailwind CSS v4 (`@tailwindcss/postcss`) with CSS custom properties for the Tokyo Night palette
+- **Animations:** Framer Motion (scroll-triggered reveals, typing effect and reading-progress bar, with reduced-motion support)
+- **Typography:** JetBrains Mono (`@fontsource-variable/jetbrains-mono`)
 - **Linting:** oxlint
 - **Serverless API:** Vercel Serverless Function (`api/leetcode.js`) querying LeetCode GraphQL
 
@@ -32,11 +32,11 @@ A cream-editorial personal portfolio built with React, Vite, Tailwind CSS v4, an
 ├── src/
 │   ├── components/
 │   │   ├── AskTerminal.jsx      # Interactive command & Q&A terminal
-│   │   └── CaseStudyModal.jsx   # Accessible project breakdown modal
+│   │   └── CaseStudyModal.jsx   # Project detail popup
 │   ├── data/
 │   │   └── portfolioData.js     # Projects, experience, toolkit, and Q&A corpus
-│   ├── App.jsx                  # Main editorial layout
-│   ├── index.css                # Theme tokens, animations, and ledger grid styles
+│   ├── App.jsx                  # Page layout and sections
+│   ├── index.css                # Color tokens, glass effect, hover effects and animations
 │   └── main.jsx                 # Application entry point
 ├── index.html
 ├── package.json

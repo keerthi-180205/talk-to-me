@@ -1,13 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="100%" height="100%">
-  <rect width="128" height="128" rx="28" fill="#FAFAF8" />
-  <g fill="none" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Top arm of K (Lavender) -->
-    <path d="M32 64 L64 32" stroke="#A78BFA" />
-    
-    <!-- Bottom arm of K connecting to N (Dark Navy) -->
-    <path d="M32 64 L64 96 L64 32 L96 96 L96 32" stroke="#111827" />
-    
-    <!-- Left vertical of K (Dark Navy) -->
-    <path d="M32 32 L32 96" stroke="#111827" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="28" fill="#1a1b26" />
+  <rect x="3" y="3" width="122" height="122" rx="25" fill="none" stroke="#7aa2f7" stroke-opacity="0.35" stroke-width="3" />
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="13">
+    <path d="M32 40 L62 64 L32 88" stroke="#9ece6a" />
+    <path d="M72 90 H98" stroke="#bb9af7" />
   </g>
 </svg>

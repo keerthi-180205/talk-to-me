@@ -1,22 +1,22 @@
 export const ROLES = [
+  'LLM agents',
   'RAG systems',
-  'retrieval and ranking',
-  'MLOps pipelines',
-  'edge AI vision',
+  'DeployCue',
 ];
 
 export const PROFILE = {
   name: 'Keerthi N',
-  eyebrow: 'ML ENGINEER · BENGALURU · CLASS OF 2027',
-  headlinePrefix: 'I build AI systems that are ',
-  headlineEmphasis: 'measured',
-  headlineSuffix: ', not guessed.',
+  eyebrow: 'AI/ML ENGINEER · BENGALURU · CLASS OF 2027',
+  headlinePrefix: 'I build AI that',
+  headlineEmphasis: 'actually',
+  headlineContinuation: 'works,',
+  headlineSuffix: 'and prove it.',
   subtitle:
-    'Computer Science undergraduate (2027) building LLM applications and retrieval and ranking systems end to end, and proving them with evals I write myself.',
+    'Final-year CSE student and AI/ML intern at ProEmbSys. I build LLM agents, RAG systems and ML pipelines from scratch, and test every one on real data before I call it done.',
   availability: 'Open to AI/ML internships',
-  currentRoleShort: 'Edge AI Intern @ ProEmbysis',
+  currentRoleShort: 'AI/ML Intern @ ProEmbSys',
   collegeShort: 'Maharaja Institute of Technology, Mysore',
-  location: 'Mysore, Karnataka, India',
+  location: 'Bangalore, Karnataka, India',
   email: 'keerthi.narayan1980@gmail.com',
   phone: '+91-9606595604',
   resumeUrl: '/Keerthi_N_Resume_.pdf',
@@ -42,12 +42,12 @@ export const PROJECTS = [
       'Local-first RAG tutor (Gemma 3 4B and bge-m3 via Ollama on a 4 GB GPU) that answers questions on a YouTube course and links each answer to exact video moments.',
     evidence:
       'Hybrid retrieval (vector + BM25, RRF) across 488 chunks (~5.5 hrs) ranked the right lesson first on 20/20 covered questions vs 17/20 vector-only and 12/20 keyword-only; 65 automated tests.',
-    stack: 'Python · FastAPI · React · TypeScript · Ollama · ChromaDB · SQLite',
+    stack: 'Python · FastAPI · Ollama · ChromaDB · SQLite',
     github: 'https://github.com/keerthi-180205/lecturelens',
     liveDemo: null,
     problem: 'Long YouTube courses are hard to search, verify, and revise.',
     built:
-      'Indexed 488 overlapping caption chunks (~5.5 hours) in ChromaDB and fused vector + BM25 search with reciprocal rank fusion. Added Gemma 3 4B via Ollama for timestamp-linked answers, structured JSON quizzes with a second pass filtering wrong answer keys, and an 8-endpoint FastAPI backend + React/TypeScript UI with 65 automated tests.',
+      'Indexed 488 overlapping caption chunks (~5.5 hours) in ChromaDB and fused vector + BM25 search with reciprocal rank fusion. Added Gemma 3 4B via Ollama for timestamp-linked answers, structured JSON quizzes with a second pass filtering wrong answer keys, and an 8-endpoint FastAPI backend with 65 automated tests.',
     result:
       'Ranked the correct lesson first on 20/20 covered test questions, compared to 17/20 for vector-only and 12/20 for keyword-only.',
   },
@@ -61,16 +61,16 @@ export const PROJECTS = [
     metricLabel: 'across 3,554 listings',
     name: 'Gurgaon Real Estate Hub',
     summary:
-      'XGBoost price prediction on 3,554 Gurgaon listings, paired with a React + FastAPI app featuring six analytics views and a top-5 apartment recommender.',
+      'XGBoost price prediction on 3,554 Gurgaon listings, paired with a FastAPI app featuring six analytics views and a top-5 apartment recommender.',
     evidence:
       'Geo-coordinates cut 10-fold CV error from ₹47.8L to ₹45.8L across all folds; calibrated quantile ranges raised unseen listing coverage from 61% to 82%.',
-    stack: 'Python · XGBoost · scikit-learn · FastAPI · React · TypeScript · Docker',
+    stack: 'Python · XGBoost · scikit-learn · FastAPI · Docker',
     github: 'https://github.com/keerthi-180205/real-estate-integellence-system',
     liveDemo: 'https://gurgaon-estate-hub.vercel.app/',
     problem:
       'Buyers struggle to judge whether a Gurgaon listing is fairly priced and how wide the uncertainty band really is.',
     built:
-      'Trained an XGBoost model on log price using location coordinates as features, replaced fixed intervals with calibrated quantile price ranges, and shipped a Dockerized React + FastAPI app with six analytics views and a top-5 apartment recommender.',
+      'Trained an XGBoost model on log price using location coordinates as features, replaced fixed intervals with calibrated quantile price ranges, and shipped a Dockerized FastAPI app with six analytics views and a top-5 apartment recommender.',
     result:
       'R² 0.92 with a ₹45 lakh mean error on unseen listings (average price ₹2.44 crore), and 82% interval coverage (up from 61%).',
   },
@@ -134,8 +134,6 @@ export const STACK = [
   'PostgreSQL',
   'Redis',
   'Docker',
-  'React',
-  'TypeScript',
   'Evidently',
   'AWS (S3, ECR, EC2)',
   'OpenCV',
@@ -145,7 +143,7 @@ export const APPROACH = [
   {
     numeral: 'i.',
     title: 'Build end to end',
-    body: 'From data pipelines and embeddings to FastAPI backends, React/TypeScript UIs, Docker, tests, and CI/CD.',
+    body: 'From data pipelines and embeddings to FastAPI backends, Docker, tests, and CI/CD.',
   },
   {
     numeral: 'ii.',
@@ -161,11 +159,18 @@ export const APPROACH = [
 
 export const JOURNEY = [
   {
-    period: 'AUG 2026 – PRESENT · BENGALURU',
-    title: 'Edge AI Intern · ProEmbysis Pvt Ltd',
+    period: 'AUG 2026 – PRESENT · BANGALORE',
+    title: 'AI/ML Intern · ProEmbSys Pvt Ltd',
     description:
       'Built a PCB board variant classification system using OpenCV and CNNs across 4 variants (800-image dataset) at 90%+ accuracy; explored sensor anomaly detection for resource-constrained edge devices.',
     active: true,
+  },
+  {
+    period: 'EVENT · RUNNER-UP',
+    title: '3D Drone Simulation · Runner-Up',
+    description:
+      'Placed runner-up in a 3D drone simulation event focused on autonomous navigation.',
+    active: false,
   },
   {
     period: '2025 – PRESENT · YOUTUBE',
@@ -178,7 +183,7 @@ export const JOURNEY = [
     period: '2023 – 2027 · MYSORE',
     title: 'B.E. Computer Science & Engineering, MIT Mysore',
     description:
-      'Maharaja Institute of Technology, Mysore · 3D Drone Simulation Runner-Up (autonomous navigation) · Data Science Course (CodeWithHarry).',
+      'Maharaja Institute of Technology, Mysore · Data Science Course (CodeWithHarry).',
     active: false,
   },
 ];
@@ -220,8 +225,6 @@ export const TOOLKIT = [
       'SQLite',
       'MongoDB',
       'Redis',
-      'React',
-      'TypeScript',
       'SQL',
     ],
   },
@@ -242,21 +245,21 @@ export const TOOLKIT = [
 export const TERMINAL_COMMANDS = {
   help: 'Commands: about · projects · lecturelens · gurgaon · triagebot · mlops · stack · experience · achievements · contact · clear',
   about:
-    'Keerthi N — CSE undergraduate (2027) & Edge AI Intern at ProEmbysis, Bengaluru. Building LLM apps, retrieval/ranking systems, and Python backends proved with evals.',
+    'Keerthi N — CSE undergraduate (2027) & AI/ML Intern at ProEmbSys, Bangalore. Building LLM apps, retrieval/ranking systems, and Python backends proved with evals.',
   projects:
     '01 LectureLens: local RAG tutor, 20/20 retrieval (GitHub)\n02 Gurgaon Real Estate Hub: 0.92 R², top-5 recommender (Live Demo + GitHub)\n03 TriageBot: async GitHub webhook -> Redis worker (GitHub)\n04 Drift-Aware MLOps Pipeline: 0.85 ROC-AUC on 95K rows (GitHub)',
   lecturelens:
     'Local-first RAG tutor (Gemma 3 4B + bge-m3 via Ollama) · 488 chunks in ChromaDB · hybrid BM25 + vector RRF scored 20/20 vs 17/20 vector-only · 8 FastAPI endpoints · 65 tests.',
   gurgaon:
-    'XGBoost on 3,554 Gurgaon listings · R² 0.92, ₹45L MAE, 82% calibrated quantile range coverage · React + FastAPI app with 6 analytics views & top-5 recommender · live on Vercel.',
+    'XGBoost on 3,554 Gurgaon listings · R² 0.92, ₹45L MAE, 82% calibrated quantile range coverage · FastAPI app with 6 analytics views & top-5 recommender · live on Vercel.',
   triagebot:
     'Async GitHub issue automation · FastAPI HMAC-SHA256 webhook -> Redis (arq) queue -> idempotent PostgreSQL ON CONFLICT worker.',
   mlops:
     '381K insurance records · MongoDB -> AWS S3 -> Evidently drift detection -> FastAPI + Docker + Amazon ECR via GitHub Actions · 0.85 ROC-AUC, 80% recall on 95K test rows.',
   stack:
-    'Python · FastAPI · Ollama · ChromaDB · PyTorch · XGBoost · scikit-learn · PostgreSQL · Redis · Docker · GitHub Actions · AWS · React · TypeScript',
+    'Python · FastAPI · Ollama · ChromaDB · PyTorch · XGBoost · scikit-learn · PostgreSQL · Redis · Docker · GitHub Actions · AWS',
   experience:
-    'Edge AI Intern @ ProEmbysis Pvt Ltd, Bengaluru (Aug 2026–Present): CNN + OpenCV classifying 4 PCB variants across 800 images at 90%+ accuracy + edge sensor anomaly detection.',
+    'AI/ML Intern @ ProEmbSys Pvt Ltd, Bangalore (Aug 2026–Present): CNN + OpenCV classifying 4 PCB variants across 800 images at 90%+ accuracy + edge sensor anomaly detection.',
   achievements:
     '3D Drone Simulation: Runner-Up (autonomous navigation) · Data Science Course (CodeWithHarry).',
   education:
@@ -267,9 +270,9 @@ export const TERMINAL_COMMANDS = {
 
 const QA_CHUNKS = [
   {
-    keywords: ['intern', 'internship', 'proembysis', 'work', 'experience', 'pcb', 'vision', 'edge'],
+    keywords: ['intern', 'internship', 'proembsys', 'work', 'experience', 'pcb', 'vision', 'edge'],
     answer:
-      'Edge AI Intern at ProEmbysis Pvt Ltd (Bengaluru, Aug 2026–Present): built a PCB variant classifier (OpenCV + CNNs, 4 variants, 800 images, 90%+ accuracy) and explored edge sensor anomaly detection.',
+      'AI/ML Intern at ProEmbSys Pvt Ltd (Bangalore, Aug 2026–Present): built a PCB variant classifier (OpenCV + CNNs, 4 variants, 800 images, 90%+ accuracy) and explored edge sensor anomaly detection.',
   },
   {
     keywords: ['lecturelens', 'rag', 'tutor', 'youtube', 'chromadb', 'bm25', 'rrf', 'ollama', 'eval', 'retrieval', 'quiz'],

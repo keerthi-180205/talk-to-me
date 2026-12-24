@@ -1,29 +1,30 @@
 @import "tailwindcss";
 
+/* Tokyo Night palette */
 :root {
-  --bg: #F7F2E9;
-  --panel: #FFFCF6;
-  --line: #E2D7C5;
-  --ink: #1F2A37;
-  --muted: #5F574C;
-  --chip: #EFE5D4;
-  --accent: #A84E28;
-  --navy: #1F3A5F;
-  --row-hover: rgba(239, 229, 212, 0.32);
-  --shadow-term: rgba(31, 42, 55, 0.08);
-}
-
-.dark {
-  --bg: #1A1714;
-  --panel: #23201C;
-  --line: #3A342C;
-  --ink: #F4EEE4;
-  --muted: #BDB3A4;
-  --chip: #2E2822;
-  --accent: #E3A27E;
-  --navy: #2C4A73;
-  --row-hover: rgba(46, 40, 34, 0.42);
-  --shadow-term: rgba(0, 0, 0, 0.38);
+  --bg: #1a1b26;
+  --panel: #16161e;
+  --line: rgba(192, 202, 245, 0.14);
+  --ink: #c0caf5;
+  --muted: #9aa5ce;
+  --chip: rgba(192, 202, 245, 0.08);
+  --accent: #9ece6a;
+  --green: #9ece6a;
+  --blue: #7aa2f7;
+  --mauve: #bb9af7;
+  --yellow: #e0af68;
+  --red: #f7768e;
+  --btn-bg: #9ece6a;
+  --btn-fg: #1a1b26;
+  --row-hover: rgba(192, 202, 245, 0.05);
+  --shadow-term: rgba(0, 0, 0, 0.45);
+  --glass: rgba(26, 27, 38, 0.46);
+  --glass-strong: rgba(22, 22, 30, 0.66);
+  --glass-edge: rgba(192, 202, 245, 0.16);
+  --glass-shadow: rgba(0, 0, 0, 0.45);
+  --blob-1: rgba(122, 162, 247, 0.32);
+  --blob-2: rgba(187, 154, 247, 0.28);
+  --blob-3: rgba(125, 207, 255, 0.2);
 }
 
 @layer base {
@@ -36,10 +37,11 @@
 
   body {
     margin: 0;
-    background: var(--bg);
+    background: transparent;
     color: var(--ink);
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    font-size: 16px;
+    font-family: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 14px;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     overflow-x: clip;
@@ -47,16 +49,12 @@
   }
 
   ::selection {
-    background: rgba(168, 78, 40, 0.18);
+    background: rgba(203, 166, 247, 0.30);
     color: var(--ink);
   }
 
-  .dark ::selection {
-    background: rgba(227, 162, 126, 0.25);
-  }
-
   a {
-    color: var(--navy);
+    color: var(--blue);
     text-decoration: none;
   }
 
@@ -72,13 +70,233 @@
   }
 }
 
+/* macOS-style translucency: frosted, blurred, hairline highlight */
+.wallpaper {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wallpaper i {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+}
+
+.wallpaper i:nth-child(1) { width: 46vw; height: 46vw; left: -8vw; top: 8vh; background: var(--blob-1); }
+.wallpaper i:nth-child(2) { width: 42vw; height: 42vw; right: -10vw; top: 38vh; background: var(--blob-2); }
+.wallpaper i:nth-child(3) { width: 38vw; height: 38vw; left: 28vw; bottom: -14vh; background: var(--blob-3); }
+
+.glass,
+.glass-bar {
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+}
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px 0 var(--glass-edge), 0 18px 44px var(--glass-shadow);
+}
+
+.glass-bar {
+  background: var(--glass);
+  border-top: 1px solid var(--glass-edge);
+  border-bottom: 1px solid var(--line);
+}
+
+header.glass-bar {
+  border-top: none;
+  background: var(--glass-strong);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass, .glass-bar { background: var(--panel); }
+}
+
 .font-serif-display {
-  font-family: 'Fraunces', Georgia, serif;
-  font-optical-sizing: auto;
+  font-family: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
 }
 
 .font-mono-code {
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-family: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+button, input { font-family: inherit; }
+
+/* ───────── Hover & pointer interactions ───────── */
+.spotlight {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 520px;
+  height: 520px;
+  margin: -260px 0 0 -260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--blue) 26%, transparent), transparent 65%);
+  transform: translate3d(var(--mx, -999px), var(--my, -999px), 0);
+  opacity: var(--spot, 0);
+  transition: opacity 0.4s ease;
+  will-change: transform;
+}
+
+/* Buttons: lift + glow */
+a[style*="--btn-bg"],
+button[style*="--btn-bg"] {
+  transition: box-shadow 0.25s ease, filter 0.25s ease;
+}
+a[style*="--btn-bg"]:hover,
+button[style*="--btn-bg"]:hover {
+  color: var(--btn-fg);
+  filter: brightness(1.08);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--btn-bg) 28%, transparent),
+    0 8px 28px color-mix(in srgb, var(--btn-bg) 45%, transparent);
+}
+a[style*="solid var(--ink)"],
+a[style*="solid var(--line)"] {
+  transition: border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+a[style*="solid var(--ink)"]:hover,
+a[style*="solid var(--line)"]:hover {
+  border-color: var(--green) !important;
+  color: var(--green) !important;
+  background-color: color-mix(in srgb, var(--green) 10%, transparent);
+  box-shadow: 0 6px 22px color-mix(in srgb, var(--green) 22%, transparent);
+}
+
+/* Photo: glowing ring + gentle zoom */
+.avatar {
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.45s ease;
+}
+.avatar img {
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.avatar:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--mauve) 55%, transparent),
+    0 0 48px color-mix(in srgb, var(--mauve) 45%, transparent) !important;
+}
+.avatar:hover img {
+  transform: scale(1.07);
+}
+
+/* Stats: number lights up */
+.stat-cell > div:first-child {
+  transition: color 0.25s ease, transform 0.3s ease, text-shadow 0.3s ease;
+}
+.stat-cell:hover > div:first-child {
+  color: var(--green);
+  transform: translateY(-2px);
+  text-shadow: 0 0 22px color-mix(in srgb, var(--green) 45%, transparent);
+}
+
+/* Project rows: accent bar, ❯ prompt, metric glow */
+.project-row {
+  position: relative;
+}
+.project-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 18%;
+  bottom: 18%;
+  width: 2px;
+  background: var(--green);
+  border-radius: 2px;
+  transform: scaleY(0);
+  transition: transform 0.3s ease;
+}
+.project-row:hover::before {
+  transform: scaleY(1);
+}
+.project-row .project-title {
+  position: relative;
+}
+.project-row .project-title::before {
+  content: '❯';
+  position: absolute;
+  left: -1.3em;
+  color: var(--green);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.project-row:hover .project-title::before {
+  opacity: 1;
+  transform: none;
+}
+.project-row:hover .project-title {
+  color: var(--green) !important;
+}
+
+/* Approach columns, skills, journey, chips */
+.approach-cell h3 {
+  transition: color 0.25s ease;
+}
+.approach-cell:hover h3 {
+  color: var(--green);
+}
+
+.toolkit-row {
+  transition: transform 0.25s ease;
+}
+.toolkit-row:hover {
+  transform: translateX(6px);
+}
+
+.journey-entry > span:first-of-type {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.journey-entry:hover > span:first-of-type {
+  transform: scale(1.35);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 25%, transparent);
+}
+.journey-entry > div:nth-of-type(2) {
+  transition: color 0.25s ease;
+}
+.journey-entry:hover > div:nth-of-type(2) {
+  color: var(--green);
+}
+
+.cmd-chip {
+  transition: border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease !important;
+}
+.cmd-chip:hover {
+  border-color: var(--green) !important;
+  color: var(--green) !important;
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--green) 22%, transparent);
+}
+
+.tech-chip {
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+.tech-chip:hover {
+  color: var(--green);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar,
+  .avatar img,
+  .toolkit-row,
+  .tech-chip,
+  .stat-cell > div:first-child,
+  .project-row::before,
+  .project-row .project-title::before {
+    transition: none;
+  }
+  .avatar:hover,
+  .avatar:hover img,
+  .toolkit-row:hover,
+  .tech-chip:hover,
+  .stat-cell:hover > div:first-child {
+    transform: none;
+  }
+  .spotlight {
+    display: none;
+  }
 }
 
 @keyframes rise {

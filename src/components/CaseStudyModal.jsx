@@ -38,24 +38,23 @@ export function CaseStudyModal({ project, onClose }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="editorial-scroll w-full max-w-[660px] max-h-[85vh] overflow-y-auto p-6 md:p-9 flex flex-col gap-[18px]"
+            className="glass editorial-scroll w-full max-w-[660px] max-h-[85vh] overflow-y-auto p-6 md:p-9 flex flex-col gap-[18px]"
             style={{
-              background: 'var(--panel)',
+              background: 'var(--glass-strong)',
               color: 'var(--ink)',
-              border: '1px solid var(--line)',
-              borderRadius: '24px',
+              borderRadius: '12px',
             }}
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex justify-between items-start gap-3">
               <div>
                 <div
-                  className="font-mono-code text-[12px] font-semibold tracking-[1.5px] uppercase mb-1.5"
+                  className="font-mono-code text-[11.5px] font-semibold tracking-[1.5px] uppercase mb-1.5"
                   style={{ color: 'var(--accent)' }}
                 >
                   {project.shortTag} · {project.metric}
                 </div>
-                <h3 className="m-0 font-serif-display font-semibold text-[26px] md:text-[32px] leading-tight">
+                <h3 className="m-0 font-mono-code font-semibold text-[21.5px] md:text-[22px] leading-tight">
                   {project.name}
                 </h3>
               </div>
@@ -63,7 +62,7 @@ export function CaseStudyModal({ project, onClose }) {
                 type="button"
                 onClick={onClose}
                 aria-label="Close details"
-                className="w-10 h-10 rounded-full flex items-center justify-center text-[15px] cursor-pointer shrink-0 hover:opacity-75 transition-opacity"
+                className="w-10 h-10 rounded-md flex items-center justify-center text-[14px] cursor-pointer shrink-0 hover:opacity-75 transition-opacity"
                 style={{
                   border: '1px solid var(--line)',
                   background: 'transparent',
@@ -76,7 +75,7 @@ export function CaseStudyModal({ project, onClose }) {
 
             <div>
               <div
-                className="font-mono-code text-[12px] tracking-[1.5px] font-semibold"
+                className="font-mono-code text-[11.5px] tracking-[1.5px] font-semibold"
                 style={{ color: 'var(--accent)' }}
               >
                 PROBLEM
@@ -88,7 +87,7 @@ export function CaseStudyModal({ project, onClose }) {
 
             <div>
               <div
-                className="font-mono-code text-[12px] tracking-[1.5px] font-semibold"
+                className="font-mono-code text-[11.5px] tracking-[1.5px] font-semibold"
                 style={{ color: 'var(--accent)' }}
               >
                 WHAT I BUILT
@@ -100,7 +99,7 @@ export function CaseStudyModal({ project, onClose }) {
 
             <div>
               <div
-                className="font-mono-code text-[12px] tracking-[1.5px] font-semibold"
+                className="font-mono-code text-[11.5px] tracking-[1.5px] font-semibold"
                 style={{ color: 'var(--accent)' }}
               >
                 RESULT
@@ -110,7 +109,7 @@ export function CaseStudyModal({ project, onClose }) {
               </p>
             </div>
 
-            <p className="m-0 font-mono-code text-[13px]" style={{ color: 'var(--muted)' }}>
+            <p className="m-0 font-mono-code text-[12px]" style={{ color: 'var(--muted)' }}>
               {project.stack}
             </p>
 
@@ -122,11 +121,11 @@ export function CaseStudyModal({ project, onClose }) {
                   href={project.liveDemo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center font-semibold px-5 rounded-full text-[14.5px]"
+                  className="inline-flex items-center font-semibold px-5 rounded-md text-[13.5px]"
                   style={{
                     minHeight: '44px',
-                    background: 'var(--navy)',
-                    color: '#F7F2E9',
+                    background: 'var(--btn-bg)',
+                    color: 'var(--btn-fg)',
                   }}
                 >
                   Demo ↗
@@ -138,7 +137,7 @@ export function CaseStudyModal({ project, onClose }) {
                 href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center font-semibold px-5 rounded-full text-[14.5px]"
+                className="inline-flex items-center font-semibold px-5 rounded-md text-[13.5px]"
                 style={
                   project.liveDemo
                     ? {
@@ -148,8 +147,8 @@ export function CaseStudyModal({ project, onClose }) {
                       }
                     : {
                         minHeight: '44px',
-                        background: 'var(--navy)',
-                        color: '#F7F2E9',
+                        background: 'var(--btn-bg)',
+                        color: 'var(--btn-fg)',
                       }
                 }
               >

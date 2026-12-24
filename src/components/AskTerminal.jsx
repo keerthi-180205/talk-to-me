@@ -43,13 +43,8 @@ export function AskTerminal() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-      className="w-full font-mono-code text-[13.5px] overflow-hidden"
-      style={{
-        background: 'var(--panel)',
-        border: '1px solid var(--line)',
-        borderRadius: '20px',
-        boxShadow: '0 20px 50px var(--shadow-term)',
-      }}
+      className="glass w-full font-mono-code text-[12.5px] overflow-hidden"
+      style={{ borderRadius: '12px' }}
     >
       {/* Window bar */}
       <div
@@ -57,17 +52,17 @@ export function AskTerminal() {
         style={{ borderBottom: '1px solid var(--line)' }}
       >
         <div className="flex items-center gap-2">
-          <span className="w-[10px] h-[10px] rounded-full inline-block" style={{ background: '#E5786D' }} />
-          <span className="w-[10px] h-[10px] rounded-full inline-block" style={{ background: '#E9B949' }} />
-          <span className="w-[10px] h-[10px] rounded-full inline-block" style={{ background: '#6FBF73' }} />
-          <span className="ml-2 text-[12.5px]" style={{ color: 'var(--muted)' }}>
+          <span className="w-[10px] h-[10px] rounded-full inline-block" style={{ background: 'var(--red)' }} />
+          <span className="w-[10px] h-[10px] rounded-full inline-block" style={{ background: 'var(--yellow)' }} />
+          <span className="w-[10px] h-[10px] rounded-full inline-block" style={{ background: 'var(--green)' }} />
+          <span className="ml-2 text-[11.5px]" style={{ color: 'var(--muted)' }}>
             ask-keerthi
           </span>
         </div>
         <button
           type="button"
           onClick={() => runCommand('clear')}
-          className="text-[12px] bg-transparent border-0 cursor-pointer hover:opacity-75 transition-opacity"
+          className="text-[11.5px] bg-transparent border-0 cursor-pointer hover:opacity-75 transition-opacity"
           style={{ color: 'var(--muted)' }}
         >
           clear
@@ -111,11 +106,11 @@ export function AskTerminal() {
             whileHover={{ y: -1 }}
             whileTap={{ scale: 0.96 }}
             onClick={() => runCommand(cmd)}
-            className="font-mono-code text-[12.5px] cursor-pointer"
+            className="cmd-chip font-mono-code text-[11.5px] cursor-pointer"
             style={{
               minHeight: '34px',
               padding: '0 12px',
-              borderRadius: '999px',
+              borderRadius: '6px',
               border: '1px solid var(--line)',
               background: 'var(--chip)',
               color: 'var(--ink)',
@@ -143,7 +138,7 @@ export function AskTerminal() {
             if (e.key === 'Enter') runCommand(input);
           }}
           placeholder="type 'help' or ask a question"
-          className="flex-1 min-h-[30px] bg-transparent border-0 outline-none font-mono-code text-[13.5px]"
+          className="flex-1 min-h-[30px] bg-transparent border-0 outline-none font-mono-code text-[12.5px]"
           style={{ color: 'var(--ink)' }}
         />
       </label>
