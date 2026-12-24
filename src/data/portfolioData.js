@@ -163,7 +163,7 @@ export const APPROACH = [
 export const JOURNEY = [
   {
     period: 'AUG 2026 – PRESENT · BENGALURU',
-    title: 'AI/ML Intern · ProEmbSys Pvt Ltd',
+    title: 'AI/ML Intern · ProEmbSys Technologies Pvt Ltd',
     points: [
       'PCB classifier: prepared a dataset of 800 real board images with OpenCV preprocessing and trained a CNN that identifies four board variants with over 90% accuracy.',
       'Venue 3D design platform: built a browser-based 3D tool where event managers lay out a hall from its measurements, place 29 decor types, walk through it in first person and get a GST price quote.',
@@ -259,7 +259,7 @@ export const TERMINAL_COMMANDS = {
   stack:
     'Python · SQL · Java · LangGraph · Gemini · RAG · Ollama · scikit-learn · XGBoost · PyTorch · FastAPI · Docker · AWS (ECR) · GitHub Actions · PostgreSQL · Redis · ChromaDB · pgvector · Linux',
   experience:
-    'AI/ML Intern @ ProEmbSys Pvt Ltd, Bengaluru (Aug 2026–Present): PCB variant CNN (800 images, 90%+ accuracy) · Venue 3D design platform with 29 decor types, first-person walkthrough and GST quote · Kannada/Hindi/English phone-video-to-design pipeline.',
+    'AI/ML Intern @ ProEmbSys Technologies Pvt Ltd, Bengaluru (Aug 2026–Present): PCB variant CNN (800 images, 90%+ accuracy) · Venue 3D design platform with 29 decor types, first-person walkthrough and GST quote · Kannada/Hindi/English phone-video-to-design pipeline.',
   achievements:
     'Runner-Up, 3D Drone Simulation (Autonomous Navigation) · Data Science course (CodeWithHarry).',
   education:
@@ -272,7 +272,7 @@ const QA_CHUNKS = [
   {
     keywords: ['intern', 'internship', 'proembsys', 'work', 'experience', 'pcb', 'vision', 'cnn'],
     answer:
-      'AI/ML Intern at ProEmbSys Pvt Ltd (Bengaluru, Aug 2026–Present): built a PCB variant classifier (OpenCV + CNN, 800 images, 4 variants, 90%+ accuracy), a Venue 3D design platform, and a multilingual phone-video-to-design pipeline.',
+      'AI/ML Intern at ProEmbSys Technologies Pvt Ltd (Bengaluru, Aug 2026–Present): built a PCB variant classifier (OpenCV + CNN, 800 images, 4 variants, 90%+ accuracy), a Venue 3D design platform, and a multilingual phone-video-to-design pipeline.',
   },
   {
     keywords: ['venue', '3d', 'event', 'hall', 'decor', 'gst', 'kannada', 'hindi', 'speech', 'gaussian', 'splat', 'planner', 'walkthrough'],
