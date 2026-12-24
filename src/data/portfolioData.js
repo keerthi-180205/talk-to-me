@@ -12,9 +12,9 @@ export const PROFILE = {
   headlineContinuation: 'works,',
   headlineSuffix: 'and prove it.',
   subtitle:
-    'Final-year CSE student and AI/ML intern at ProEmbysis. I build LLM agents, RAG systems and ML pipelines from scratch, and test every one on real data before I call it done.',
+    'Final-year CSE student and AI/ML intern at ProEmbSys. I build LLM agents, RAG systems and ML pipelines from scratch, and test every one on real data before I call it done.',
   availability: 'Open to AI/ML internships',
-  currentRoleShort: 'AI/ML Intern @ ProEmbysis',
+  currentRoleShort: 'AI/ML Intern @ ProEmbSys',
   collegeShort: 'Maharaja Institute of Technology, Mysore',
   location: 'Bengaluru, Karnataka, India',
   email: 'keerthi.narayan1980@gmail.com',
@@ -163,7 +163,7 @@ export const APPROACH = [
 export const JOURNEY = [
   {
     period: 'AUG 2026 – PRESENT · BENGALURU',
-    title: 'AI/ML Intern · ProEmbysis Pvt Ltd',
+    title: 'AI/ML Intern · ProEmbSys Pvt Ltd',
     points: [
       'PCB classifier: prepared a dataset of 800 real board images with OpenCV preprocessing and trained a CNN that identifies four board variants with over 90% accuracy.',
       'Venue 3D design platform: built a browser-based 3D tool where event managers lay out a hall from its measurements, place 29 decor types, walk through it in first person and get a GST price quote.',
@@ -245,7 +245,7 @@ export const TOOLKIT = [
 export const TERMINAL_COMMANDS = {
   help: 'Commands: about · projects · triagebot · lecturelens · mlops · gurgaon · stack · experience · achievements · contact · clear',
   about:
-    'Keerthi N — CSE undergraduate (2027) & AI/ML Intern at ProEmbysis, Bengaluru. Building LLM agents, RAG systems and ML pipelines, tested on real data with evals.',
+    'Keerthi N — CSE undergraduate (2027) & AI/ML Intern at ProEmbSys, Bengaluru. Building LLM agents, RAG systems and ML pipelines, tested on real data with evals.',
   projects:
     '01 TriageBot: LangGraph agent, 0.95 accuracy on 114 labelled issues (GitHub)\n02 LectureLens: RAG on open-weight models, 20/20 retrieval (GitHub)\n03 Drift-Aware MLOps Pipeline: 0.85 ROC-AUC on 381K records (GitHub)\n04 Gurgaon Real Estate Hub: 0.92 R² (Live Demo + GitHub)',
   triagebot:
@@ -259,7 +259,7 @@ export const TERMINAL_COMMANDS = {
   stack:
     'Python · SQL · Java · LangGraph · Gemini · RAG · Ollama · scikit-learn · XGBoost · PyTorch · FastAPI · Docker · AWS (ECR) · GitHub Actions · PostgreSQL · Redis · ChromaDB · pgvector · Linux',
   experience:
-    'AI/ML Intern @ ProEmbysis Pvt Ltd, Bengaluru (Aug 2026–Present): PCB variant CNN (800 images, 90%+ accuracy) · Venue 3D design platform with 29 decor types, first-person walkthrough and GST quote · Kannada/Hindi/English phone-video-to-design pipeline.',
+    'AI/ML Intern @ ProEmbSys Pvt Ltd, Bengaluru (Aug 2026–Present): PCB variant CNN (800 images, 90%+ accuracy) · Venue 3D design platform with 29 decor types, first-person walkthrough and GST quote · Kannada/Hindi/English phone-video-to-design pipeline.',
   achievements:
     'Runner-Up, 3D Drone Simulation (Autonomous Navigation) · Data Science course (CodeWithHarry).',
   education:
@@ -270,9 +270,9 @@ export const TERMINAL_COMMANDS = {
 
 const QA_CHUNKS = [
   {
-    keywords: ['intern', 'internship', 'proembysis', 'work', 'experience', 'pcb', 'vision', 'cnn'],
+    keywords: ['intern', 'internship', 'proembsys', 'work', 'experience', 'pcb', 'vision', 'cnn'],
     answer:
-      'AI/ML Intern at ProEmbysis Pvt Ltd (Bengaluru, Aug 2026–Present): built a PCB variant classifier (OpenCV + CNN, 800 images, 4 variants, 90%+ accuracy), a Venue 3D design platform, and a multilingual phone-video-to-design pipeline.',
+      'AI/ML Intern at ProEmbSys Pvt Ltd (Bengaluru, Aug 2026–Present): built a PCB variant classifier (OpenCV + CNN, 800 images, 4 variants, 90%+ accuracy), a Venue 3D design platform, and a multilingual phone-video-to-design pipeline.',
   },
   {
     keywords: ['venue', '3d', 'event', 'hall', 'decor', 'gst', 'kannada', 'hindi', 'speech', 'gaussian', 'splat', 'planner', 'walkthrough'],
